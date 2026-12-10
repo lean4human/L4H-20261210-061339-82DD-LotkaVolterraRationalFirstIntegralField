@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first admitted dimension n=2 is included. Dimension one has H=x₁ and the zero derivation, and the restricted n≥2 scope is explicit in the assumptions.",
+      "clause": "domain",
+      "conclusion": "Every rational first integral is an element of this very fraction field and the claimed generated field is an intermediate field of the same extension.",
+      "definitions": "LVFunctionField is the fraction ring of the polynomial ring in Fin n variables over F. lvCoordPoly uses the indeterminate within Fin n and lvCoord maps it into the fraction field.",
+      "dependencies": "Mathlib supplies MvPolynomial, FractionRing, the canonical coefficient embedding and Field and CharZero structures.",
+      "hypotheses": "The characteristic-zero assumption follows Section 2, page 2. Natural n with 2 ≤ n matches the positive integer dimensions specified in the frozen assumptions.",
+      "nonvacuity": "Characteristic-zero fields exist, including the rationals. The indeterminates of the polynomial ring are algebraically independent in its fraction field.",
+      "quantifiers": "The target universally quantifies over F equipped with Field and CharZero instances and all natural n satisfying 2 ≤ n.",
+      "scope_and_credit": "Page 2 defines the paper’s ambient algebra A_n over any characteristic-zero field. Section 3 applies it to the Lotka–Volterra family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty range at j=0 gives zero, S_n is the Hamiltonian, and Ico k m is empty at k=m and contributes multiplicative identity.",
+      "clause": "prefix-sums-and-half",
+      "conclusion": "The partial sums and half-dimension used in the flow and both sets of generators have exactly the index conventions of the frozen definitions.",
+      "definitions": "lvHalf takes natural-number division (n+1)/2. lvPartialSum sums lvCoord F n j for j in Finset.range, which lists zero-based indices below the sum length.",
+      "dependencies": "The natural-number floor division, Finset.range sums and Ico products are the standard Mathlib operations.",
+      "hypotheses": "The bound n≥2 gives m≥1. The allowed j≤n ensures each summed coordinate exists in Fin n.",
+      "nonvacuity": "For n=2, m=1 and S_2=x₁+x₂. For n=3, m=2 and S_3=x₁+x₂+x₃. Both sums are defined in the fraction field.",
+      "quantifiers": "The integer m depends on every allowed n and the sum S_j is defined for all integer j from zero through n.",
+      "scope_and_credit": "Page 5 equation (10) and the generator formulas on pages 5–6 use these sums and m=floor((n+1)/2). The notation S_j exposes their repeated partial sums.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At i=1 the preceding sum vanishes and at i=n the following sum vanishes. The formula gives D(x_n)=−x_n S_(n−1), which is nonzero in the rational function field for n≥2.",
+      "clause": "hamiltonian-derivation",
+      "conclusion": "Under this hypothesis D represents X_H, whose zero set is the first-integral field in the original question.",
+      "definitions": "By the Leibniz rule the Poisson bracket (9) and H=S_n determine the derivation X_H. With zero-based a=i−1, the right-hand sum is S_n−S_(a+1) and the left-hand sum is S_a.",
+      "dependencies": "The identification depends on the derivation rules for polynomials and fractions. Page 2 equation (2) and page 3 definition of X_h provide the mathematical justification.",
+      "hypotheses": "The derivation hypothesis requires the exact polynomial coordinate values from (11) on every coordinate. F-linearity fixes all coefficients.",
+      "nonvacuity": "A derivation on a polynomial algebra is determined by freely assigning the coordinate derivatives and extends uniquely to its fraction field by the quotient rule. These coordinate values therefore specify an existing derivation.",
+      "quantifiers": "For each allowed F and n the target considers any F-linear derivation D satisfying the coordinate identity for every i : Fin n.",
+      "scope_and_credit": "The bracket is equation (9), the Hamiltonian equation (10) and the coordinate flow equation (11) of Section 3, page 5. The sign agrees with X_H={·,H} in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=m the product is empty and the prefix sum is S_n in both parity branches, so F_m=H. At n=2 only F_1=H occurs.",
+      "clause": "forward-integrals",
+      "conclusion": "The two definitions equal the forward first integrals F_k displayed at the bottom of page 5 and top of page 6, respectively.",
+      "definitions": "For odd n, lvForward uses the first 2k−1 coordinates and ratios of coordinates indexed 2s and 2s−1 in zero-based notation. In even n it uses the first 2k coordinates and ratios indexed 2s+1 and 2s.",
+      "dependencies": "The computation uses lvPartialSum, lvHalf, lvCoord and the finite product over the half-open interval Ico k m.",
+      "hypotheses": "Every factor in a nonempty product has s in Ico k m, hence k≤s<m. The denominators in the odd and even branches are valid nonzero coordinate indeterminates in the fraction field.",
+      "nonvacuity": "The numerator sums and each coordinate denominator are elements of the rational function field. Their validity follows from the coordinate index bounds and algebraic independence.",
+      "quantifiers": "The definitions apply to every integral index k with 1≤k≤m, for both odd and even dimensions.",
+      "scope_and_credit": "The exact odd and even formulas are supplied by Section 3, pages 5–6. Proposition 8 recalls their first-integral property from reference [19].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=m the product is one and the suffix sum is H, so G_m=F_m. In the odd case k=1 gives the same Casimir C=F_1=G_1.",
+      "clause": "reversed-integrals",
+      "conclusion": "The resulting expression represents G_k=iota(F_k) in both parities, without needing a separate automorphism object in the target.",
+      "definitions": "Writing a=m−k, the reversed sum is S_n−S_(2a), and the reversed product is the product of x_(2t+1)/x_(2t+2) for 0≤t<a. lvReverse has precisely these zero-based ratios.",
+      "dependencies": "The formula follows by reindexing the product under i↦n+1−i and using the partial sum difference. Equation (13) defines this reversal.",
+      "hypotheses": "The coordinate reversal is an F-automorphism because it permutes the algebraically independent generators. The range t<m−k stays within Fin n for every admissible k.",
+      "nonvacuity": "All denominator coordinates of the reversed product exist and are nonzero in the fraction field, including the empty-product case.",
+      "quantifiers": "For each k from one to m and each allowed dimension, G_k is the forward generator after reversing all n coordinates.",
+      "scope_and_credit": "Section 3, page 6 equation (13) and the immediately following text credit the reversed first integrals and their duplicate endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=2 and n=3 the reversed interval is empty. Omitting G_m in both parities and G_1 in odd dimensions removes exactly the duplicated integrals H and C stated by Proposition 8.",
+      "clause": "parity-generator-set",
+      "conclusion": "The odd list is F_1,…,F_m,G_2,…,G_(m−1) and the even list is F_1,…,F_m,G_1,…,G_(m−1), as required by (15) and (14).",
+      "definitions": "The set consists exactly of the forward integrals and the selected reversed integrals. IntermediateField.adjoin applied to that set means the field generated over F.",
+      "dependencies": "The generator expressions are lvForward and lvReverse. The set-builder uses the exact index bounds in Proposition 8 and the intermediate-field adjoin operation supplies field closure.",
+      "hypotheses": "For n=2m−1 with n≥2, m≥2 and the reverse lower bound is 2. For n=2m, m≥1 and the reverse lower bound is 1. Both require k<m.",
+      "nonvacuity": "The forward index k=m always contributes H, and both sets are well-defined finite selections of rational function field elements.",
+      "quantifiers": "The existential indices in lvIntegralGenerators select all k from 1 through m on the forward branch and the required parity-dependent lower bound through m−1 on the reverse branch.",
+      "scope_and_credit": "Proposition 8 and equations (14)–(15), page 6, give the distinct integrals. The even list intentionally includes G_1 as equation (14) requires, despite the omitted name in Appendix A.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The statement includes constants, H, all selected integrals and arbitrary rational fractions. Empty generator subranges for small dimensions are handled by the same set and adjoin operations.",
+      "clause": "first-integral-field-equality",
+      "conclusion": "Dg=0 implies membership in the generated field, which is the requested completeness direction. Membership implies Dg=0, the inclusion recalled in the paper after (15). Together they give exact equality.",
+      "definitions": "FI(H) is the kernel of the Hamiltonian derivation, defined by the frozen sentence immediately after (11). The right side is the intermediate field generated over F by the selected integrals.",
+      "dependencies": "The equivalence uses the exact kernel definition in Section 2 and Proposition 8 for the known inclusion. Any full proof must establish completeness by a field argument or another valid method.",
+      "hypotheses": "The field has characteristic zero, n≥2 and D has the specified coordinate values. The uniqueness of the derivation on the fraction field makes the target equivalent to the assertion about X_H.",
+      "nonvacuity": "A nonzero derivation is specified for every n≥2 and its kernel is an intermediate field containing F and H. The equality asks for all kernel elements, including those beyond any single algebraically independent tuple.",
+      "quantifiers": "For every characterized derivation, and for every rational function g in the ambient field, the target asserts both directions of the same membership equivalence.",
+      "scope_and_credit": "The source is the sentence after (15), page 6, linked to Question 5 on page 4. Example 7 treats n=5. The fixed TrureTuring result establishes ambient generation with x_n, so the present frozen target has its own remaining formal proof obligations.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0167af63cb9981343f7a98d917d65d6a4d89baf24bdb8bf697b46f6c5e296d61",
+  "repository": "lean4human/L4H-20261210-061339-82DD-LotkaVolterraRationalFirstIntegralField",
+  "reviewer_operation": "site-review-lYnSPX82GNGosZpelHz24U5ZVjArBh4q8dD6uqmskyU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README contains the complete English mathematical statement and assumptions from the decoded publication request. The Chinese statement has the same coordinate flow, both parity definitions and both field equalities. The seven clauses account for the ambient fraction field and characteristic-zero dimension quantification, the exact partial sums, the specified Hamiltonian derivation, the two forward formulas, coordinate reversal, both parity-dependent generator sets and the complete first-integral field equality. The forward and reverse inclusion directions are both present in the final Lean iff. The source is the specific Lotka–Volterra instance after (15) in Section 3, with the general Question 5 and Proposition 8 providing context. The source allows characteristic-zero coefficient fields, and the stated n≥2 scope isolates the nontrivial flow. The proof obligation concerns the whole kernel for every such field and dimension.",
+  "source_digest": "6808a5c5ed7cb2bb17044d491071fbe8c9affe99831a60b9febd1de3cde3e016",
+  "target_id": "proposition"
+}

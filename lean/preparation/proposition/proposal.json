@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 2$ be an integer and $F$ a field of characteristic zero. Let $K=F(x_1,\\ldots,x_n)$ with $x_1,\\ldots,x_n$ algebraically independent over $F$.",
+      "id": "domain",
+      "lean_fragment": "abbrev LVFunctionField (F : Type*) [Field F] (n : ℕ) :=\n  FractionRing (MvPolynomial (Fin n) F)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $m=\\lfloor(n+1)/2\\rfloor$ and $S_j=\\sum_{\\ell=1}^j x_\\ell$ for $0\\le j\\le n$. An empty sum is zero and an empty product is one.",
+      "id": "prefix-sums-and-half",
+      "lean_fragment": "noncomputable def lvPartialSum (F : Type*) [Field F] (n i : ℕ) : LVFunctionField F n :=\n  ∑ j ∈ range i, lvCoord F n j\n\ndef lvHalf (n : ℕ) : ℕ := (n + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equip $K$ with the $F$-bilinear Poisson bracket specified by $\\{x_i,x_j\\}=x_ix_j$ for $i<j$. Let $H=S_n$ and $X_H=\\{\\cdot,H\\}$. On the coordinates,\n\n$$\nX_H(x_i)=x_i\\left(\\sum_{j=i+1}^n x_j-\\sum_{j=1}^{i-1} x_j\\right),\\qquad 1\\le i\\le n.\n$$",
+      "id": "hamiltonian-derivation",
+      "lean_fragment": "∀ D : Derivation F (LVFunctionField F n) (LVFunctionField F n),\n      (∀ i : Fin n, D (lvCoord F n i.val) = lvCoord F n i.val *\n        (lvPartialSum F n n - lvPartialSum F n (i.val + 1) - lvPartialSum F n i.val)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le k\\le m$, define the known first integrals by\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$",
+      "id": "forward-integrals",
+      "lean_fragment": "noncomputable def lvForward (F : Type*) [Field F] (n k : ℕ) : LVFunctionField F n :=\n  if n % 2 = 1 then\n    lvPartialSum F n (2 * k - 1) *\n      ∏ s ∈ Ico k (lvHalf n), lvCoord F n (2 * s) / lvCoord F n (2 * s - 1)\n  else\n    lvPartialSum F n (2 * k) *\n      ∏ s ∈ Ico k (lvHalf n), lvCoord F n (2 * s + 1) / lvCoord F n (2 * s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G_k=\\iota(F_k)$, where $\\iota$ is the $F$-automorphism given by $\\iota(x_i)=x_{n+1-i}$.",
+      "id": "reversed-integrals",
+      "lean_fragment": "noncomputable def lvReverse (F : Type*) [Field F] (n k : ℕ) : LVFunctionField F n :=\n  (lvPartialSum F n n - lvPartialSum F n (2 * (lvHalf n - k))) *\n    ∏ s ∈ range (lvHalf n - k), lvCoord F n (2 * s) / lvCoord F n (2 * s + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\operatorname{FI}(H)=\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k<m}\\bigr), & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k<m}\\bigr), & n=2m.\n\\end{cases}\n$$\n\nAn empty index range for the $G_k$ contributes no generators.",
+      "id": "parity-generator-set",
+      "lean_fragment": "noncomputable def lvIntegralGenerators (F : Type*) [Field F] (n : ℕ) :\n    Set (LVFunctionField F n) :=\n  {g | (∃ k : ℕ, 1 ≤ k ∧ k ≤ lvHalf n ∧ g = lvForward F n k) ∨\n    (∃ k : ℕ, (if n % 2 = 1 then 2 else 1) ≤ k ∧ k < lvHalf n ∧ g = lvReverse F n k)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\operatorname{FI}(H)=\\{g\\in K:X_H(g)=0\\}$. For $1\\le k\\le m$, define the known first integrals by\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\nLet $G_k=\\iota(F_k)$, where $\\iota$ is the $F$-automorphism given by $\\iota(x_i)=x_{n+1-i}$. Is every rational first integral a rational function over $F$ of the listed integrals? Equivalently, does the corresponding field equality below hold for every $n$?\n\n$$\n\\operatorname{FI}(H)=\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k<m}\\bigr), & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k<m}\\bigr), & n=2m.\n\\end{cases}\n$$\n\nAn empty index range for the $G_k$ contributes no generators.",
+      "id": "first-integral-field-equality",
+      "lean_fragment": "∀ g : LVFunctionField F n,\n        D g = 0 ↔ g ∈ IntermediateField.adjoin F (lvIntegralGenerators F n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-65ca8e6427fa71cbbba09970f305602f6b07f700",
+  "reading": {
+    "en": {
+      "contribution": "The target states the equality as an equivalence for every rational function in the fraction field and every characteristic-zero coefficient field, using the coordinate values of the Hamiltonian derivation and the distinct parity-dependent integrals.",
+      "credit": "Ian Marquette, Peter H. van der Kamp and G.R.W. Quispel raise this Lotka–Volterra instance in arXiv:2602.17945v1, Section 3 after (15). They attribute the general Question 5 to Pol Vanhaecke and recall the known first integrals from [19]. Example 7 treats dimension five. TrureTuring at revision 60e05b8f00446405fcf3d4251896a4c004852ef7 proves ambient field generation with the last coordinate, the separate Appendix A conjecture.",
+      "motivation": "The Lotka–Volterra system has explicit rational first integrals in every dimension, but algebraic independence alone does not establish that they generate its entire rational first-integral field. The paper raises this exact field equality.",
+      "statement": "Equip $K$ with the $F$-bilinear Poisson bracket specified by $\\{x_i,x_j\\}=x_ix_j$ for $i<j$. Let $H=S_n$ and $X_H=\\{\\cdot,H\\}$. On the coordinates,\n\n$$\nX_H(x_i)=x_i\\left(\\sum_{j=i+1}^n x_j-\\sum_{j=1}^{i-1} x_j\\right),\\qquad 1\\le i\\le n.\n$$\n\nWrite $\\operatorname{FI}(H)=\\{g\\in K:X_H(g)=0\\}$. For $1\\le k\\le m$, define the known first integrals by\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\nLet $G_k=\\iota(F_k)$, where $\\iota$ is the $F$-automorphism given by $\\iota(x_i)=x_{n+1-i}$. Is every rational first integral a rational function over $F$ of the listed integrals? Equivalently, does the corresponding field equality below hold for every $n$?\n\n$$\n\\operatorname{FI}(H)=\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k<m}\\bigr), & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k<m}\\bigr), & n=2m.\n\\end{cases}\n$$\n\nAn empty index range for the $G_k$ contributes no generators.",
+      "title": "Rational first integrals of the Lotka–Volterra Hamiltonian (Question 5)"
+    },
+    "zh": {
+      "contribution": "冻结命题使用哈密顿导子的坐标取值及奇偶维数对应的积分集合，在任意特征零基域和所有至少二维的情形下，对有理函数域中每个元素陈述核成员与生成域成员的双向等价。",
+      "credit": "Ian Marquette、Peter H. van der Kamp 与 G.R.W. Quispel 在 arXiv:2602.17945v1 第 3 节式 (15) 后提出这一实例，将一般问题 5 归于 Pol Vanhaecke，并在命题 8 回顾文献 [19] 的已知积分。例 7 处理五维。TrureTuring 固定提交 60e05b8f00446405fcf3d4251896a4c004852ef7 证明附录 A 的独立猜想，即另加入末坐标后生成整个有理函数域。",
+      "motivation": "该 Lotka–Volterra 系统在任意维数都有显式有理第一积分。仅有这些积分的代数独立性还不足以证明其生成整个有理第一积分域，论文在式 (15) 后明确提出此域等式。",
+      "statement": "在 $K$ 上取由 $i<j$ 时的关系 $\\{x_i,x_j\\}=x_ix_j$ 确定的 $F$-双线性泊松括号。令 $H=S_n$、$X_H=\\{\\cdot,H\\}$。它在各坐标上的作用为\n\n$$\nX_H(x_i)=x_i\\left(\\sum_{j=i+1}^n x_j-\\sum_{j=1}^{i-1} x_j\\right),\\qquad 1\\le i\\le n.\n$$\n\n记 $\\operatorname{FI}(H)=\\{g\\in K:X_H(g)=0\\}$。对 $1\\le k\\le m$，定义已知第一积分\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\n令 $G_k=\\iota(F_k)$，其中 $\\iota$ 是由 $\\iota(x_i)=x_{n+1-i}$ 给出的 $F$-自同构。每个有理第一积分是否都能写成所列积分的 $F$-系数有理函数？等价地，对每个 $n$，下列相应的域等式是否成立？\n\n$$\n\\operatorname{FI}(H)=\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k<m}\\bigr), & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k<m}\\bigr), & n=2m.\n\\end{cases}\n$$\n\n若 $G_k$ 的指标范围为空，则该范围不提供生成元。",
+      "title": "Lotka–Volterra 哈密顿量的有理第一积分域（问题 5）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-061339-82DD-LotkaVolterraRationalFirstIntegralField",
+  "review_scope": {
+    "boundary_cases": "At n=2 and n=3 the selected reverse list is empty. At k=m the forward product is empty and F_m=H. All used denominator coordinates lie in the valid range and are nonzero in the fraction field. Dimension one is explicitly outside this formulation and satisfies the analogous identity immediately.",
+    "correspondence": {
+      "conclusion": "For each rational function the target equates vanishing under the Hamiltonian derivation with membership in the intermediate field generated by the parity-specific integrals. Both inclusion directions are asserted.",
+      "correspondence": "The Lean zero-based coordinate index is one less than the paper index. The natural half-dimension, prefix sums, half-open products, reversed suffix sum and finite generator index bounds agree with the paper formulas in both parities.",
+      "definitions": "The definitions of rational function field, Hamiltonian derivation and first integrals are from pages 2–3 and equations (9)–(11). The forward formulas and reverse permutation are on pages 5–6, including equation (13).",
+      "hypotheses": "Every characteristic-zero field and every n≥2 are quantified. The coordinates are the n algebraically independent indeterminates in a rational function field, and the derivation is fixed by its coordinate values.",
+      "reviewer": "site-review-lYnSPX82GNGosZpelHz24U5ZVjArBh4q8dD6uqmskyU",
+      "scope": "This is the all-dimensional Lotka–Volterra instance of Question 5 with n≥2. Appendix A asks for ambient generation with x_n, Question 6 asks about joint centralizers, and the general Question 5 is stated for a given system and a given set of integrals.",
+      "source_statement": "Section 3, page 6 immediately after (15) asks whether the known field of integrals equals FI(H). Question 5 on page 4 supplies the general completeness question and equations (14) and (15) specify the relevant fields."
+    },
+    "dependencies": "Mathlib provides the multivariate fraction field, base-field derivations, finite sums and products, and IntermediateField.adjoin. The source’s Proposition 8 supplies the known generator invariance. The registered upstream birationality theorem is relevant to completeness after adjoining x_n, and a complete formal proof of the present target remains outstanding.",
+    "domains": "The ambient extension is FractionRing (MvPolynomial (Fin n) F) over a characteristic-zero field, with no numerical specialization of the variables or restriction to real points.",
+    "nonvacuity": "The Hamiltonian coordinate prescription uniquely extends to a derivation of the rational function field. Its last-coordinate derivative is nonzero for n≥2, and the stated field equality has a nontrivial completeness direction.",
+    "preparer": "site-publication-65ca8e6427fa71cbbba09970f305602f6b07f700",
+    "reviewer": "site-review-lYnSPX82GNGosZpelHz24U5ZVjArBh4q8dD6uqmskyU",
+    "source_sha256": "6808a5c5ed7cb2bb17044d491071fbe8c9affe99831a60b9febd1de3cde3e016",
+    "target_digest": "ef696925e1e56da142f9203954c6092b3aa81f063d06e96cf8d8ee0675ad5539"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ian Marquette",
+      "Peter H. van der Kamp",
+      "G.R.W. Quispel"
+    ],
+    "locator": "§3, p. 6, sentence immediately after Eq. (15), with the fields in Eqs. (14)–(15). Proposition 8 gives the generating lists. The bracket, Hamiltonian and flow are Eqs. (9)–(11) on p. 5. The general question is §2, Question 5, p. 4.",
+    "path": "README.md",
+    "prior_credit": "Marquette, van der Kamp and Quispel give the argument for $n=5$ in Example 7 and report finite checks of coordinate inverses in Appendix A. TrureTuring proves the all-dimensional coordinate-generation theorem for the listed integrals together with $x_n$. To deduce the first-integral field one uses $X_H(x_n)=-x_n(H-x_n)$ and the fact that a rational function of one variable over a characteristic-zero field has zero derivative exactly when it belongs to the coefficient field.",
+    "revision": "65ca8e6427fa71cbbba09970f305602f6b07f700",
+    "sha256": "6808a5c5ed7cb2bb17044d491071fbe8c9affe99831a60b9febd1de3cde3e016"
+  },
+  "source_digest": "6808a5c5ed7cb2bb17044d491071fbe8c9affe99831a60b9febd1de3cde3e016",
+  "sources": {
+    "README.md": {
+      "sha256": "6808a5c5ed7cb2bb17044d491071fbe8c9affe99831a60b9febd1de3cde3e016"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\nopen Finset\n\nabbrev LVFunctionField (F : Type*) [Field F] (n : ℕ) :=\n  FractionRing (MvPolynomial (Fin n) F)\n\nprivate noncomputable def lvCoordPoly (F : Type*) [Field F] (n i : ℕ) :\n    MvPolynomial (Fin n) F :=\n  if h : i < n then MvPolynomial.X ⟨i, h⟩ else 0\n\n-- Coordinate indices start at zero. Integral indices start at one.\nnoncomputable def lvCoord (F : Type*) [Field F] (n i : ℕ) : LVFunctionField F n :=\n  algebraMap _ _ (lvCoordPoly F n i)\n\nnoncomputable def lvPartialSum (F : Type*) [Field F] (n i : ℕ) : LVFunctionField F n :=\n  ∑ j ∈ range i, lvCoord F n j\n\ndef lvHalf (n : ℕ) : ℕ := (n + 1) / 2\n\nnoncomputable def lvForward (F : Type*) [Field F] (n k : ℕ) : LVFunctionField F n :=\n  if n % 2 = 1 then\n    lvPartialSum F n (2 * k - 1) *\n      ∏ s ∈ Ico k (lvHalf n), lvCoord F n (2 * s) / lvCoord F n (2 * s - 1)\n  else\n    lvPartialSum F n (2 * k) *\n      ∏ s ∈ Ico k (lvHalf n), lvCoord F n (2 * s + 1) / lvCoord F n (2 * s)\n\n-- Reversing the variables gives a suffix sum and a reindexed prefix product.\nnoncomputable def lvReverse (F : Type*) [Field F] (n k : ℕ) : LVFunctionField F n :=\n  (lvPartialSum F n n - lvPartialSum F n (2 * (lvHalf n - k))) *\n    ∏ s ∈ range (lvHalf n - k), lvCoord F n (2 * s) / lvCoord F n (2 * s + 1)\n\nnoncomputable def lvIntegralGenerators (F : Type*) [Field F] (n : ℕ) :\n    Set (LVFunctionField F n) :=\n  {g | (∃ k : ℕ, 1 ≤ k ∧ k ≤ lvHalf n ∧ g = lvForward F n k) ∨\n    (∃ k : ℕ, (if n % 2 = 1 then 2 else 1) ≤ k ∧ k < lvHalf n ∧ g = lvReverse F n k)}\n\n/-- The first-integral field of the Hamiltonian in equation (10), with its flow from (11). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (F : Type*) [Field F] [CharZero F] (n : ℕ), 2 ≤ n →\n    ∀ D : Derivation F (LVFunctionField F n) (LVFunctionField F n),\n      (∀ i : Fin n, D (lvCoord F n i.val) = lvCoord F n i.val *\n        (lvPartialSum F n n - lvPartialSum F n (i.val + 1) - lvPartialSum F n i.val)) →\n      ∀ g : LVFunctionField F n,\n        D g = 0 ↔ g ∈ IntermediateField.adjoin F (lvIntegralGenerators F n)\n",
+    "state": "preparing",
+    "target_digest": "ef696925e1e56da142f9203954c6092b3aa81f063d06e96cf8d8ee0675ad5539"
+  },
+  "target_id": "proposition"
+}

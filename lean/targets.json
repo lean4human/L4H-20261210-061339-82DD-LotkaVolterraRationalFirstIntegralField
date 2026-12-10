@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-061339-82DD-LotkaVolterraRationalFirstIntegralField",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Equip $K$ with the $F$-bilinear Poisson bracket specified by $\\{x_i,x_j\\}=x_ix_j$ for $i<j$. Let $H=S_n$ and $X_H=\\{\\cdot,H\\}$. On the coordinates,\n\n$$\nX_H(x_i)=x_i\\left(\\sum_{j=i+1}^n x_j-\\sum_{j=1}^{i-1} x_j\\right),\\qquad 1\\le i\\le n.\n$$\n\nWrite $\\operatorname{FI}(H)=\\{g\\in K:X_H(g)=0\\}$. For $1\\le k\\le m$, define the known first integrals by\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\nLet $G_k=\\iota(F_k)$, where $\\iota$ is the $F$-automorphism given by $\\iota(x_i)=x_{n+1-i}$. Is every rational first integral a rational function over $F$ of the listed integrals? Equivalently, does the corresponding field equality below hold for every $n$?\n\n$$\n\\operatorname{FI}(H)=\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k<m}\\bigr), & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k<m}\\bigr), & n=2m.\n\\end{cases}\n$$\n\nAn empty index range for the $G_k$ contributes no generators.",
+          "title": "Rational first integrals of the Lotka–Volterra Hamiltonian (Question 5)",
+          "value": "The equality determines the entire field of rational constants of motion for this Lotka–Volterra Hamiltonian. It establishes exactly which rational functions can occur as first integrals."
+        },
+        "zh": {
+          "statement": "在 $K$ 上取由 $i<j$ 时的关系 $\\{x_i,x_j\\}=x_ix_j$ 确定的 $F$-双线性泊松括号。令 $H=S_n$、$X_H=\\{\\cdot,H\\}$。它在各坐标上的作用为\n\n$$\nX_H(x_i)=x_i\\left(\\sum_{j=i+1}^n x_j-\\sum_{j=1}^{i-1} x_j\\right),\\qquad 1\\le i\\le n.\n$$\n\n记 $\\operatorname{FI}(H)=\\{g\\in K:X_H(g)=0\\}$。对 $1\\le k\\le m$，定义已知第一积分\n\n$$\nF_k=\n\\begin{cases}\nS_{2k-1}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+1}}{x_{2s}}, & n=2m-1,\\\\[6pt]\nS_{2k}\\displaystyle\\prod_{s=k}^{m-1}\\frac{x_{2s+2}}{x_{2s+1}}, & n=2m.\n\\end{cases}\n$$\n\n令 $G_k=\\iota(F_k)$，其中 $\\iota$ 是由 $\\iota(x_i)=x_{n+1-i}$ 给出的 $F$-自同构。每个有理第一积分是否都能写成所列积分的 $F$-系数有理函数？等价地，对每个 $n$，下列相应的域等式是否成立？\n\n$$\n\\operatorname{FI}(H)=\n\\begin{cases}\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{2\\le k<m}\\bigr), & n=2m-1,\\\\[4pt]\nF\\bigl(F_1,\\ldots,F_m,(G_k)_{1\\le k<m}\\bigr), & n=2m.\n\\end{cases}\n$$\n\n若 $G_k$ 的指标范围为空，则该范围不提供生成元。",
+          "title": "Lotka–Volterra 哈密顿量的有理第一积分域（问题 5）",
+          "value": "这个等式刻画该 Lotka–Volterra 哈密顿系统的整个有理运动常数域，确定哪些有理函数可以成为第一积分。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ian Marquette",
+          "Peter H. van der Kamp",
+          "G.R.W. Quispel"
+        ],
+        "locator": "§3, p. 6, sentence immediately after Eq. (15), with the fields in Eqs. (14)–(15). Proposition 8 gives the generating lists. The bracket, Hamiltonian and flow are Eqs. (9)–(11) on p. 5. The general question is §2, Question 5, p. 4.",
+        "path": "README.md",
+        "prior_credit": "Marquette, van der Kamp and Quispel give the argument for $n=5$ in Example 7 and report finite checks of coordinate inverses in Appendix A. TrureTuring proves the all-dimensional coordinate-generation theorem for the listed integrals together with $x_n$. To deduce the first-integral field one uses $X_H(x_n)=-x_n(H-x_n)$ and the fact that a rational function of one variable over a characteristic-zero field has zero derivative exactly when it belongs to the coefficient field.",
+        "revision": "65ca8e6427fa71cbbba09970f305602f6b07f700",
+        "sha256": "6808a5c5ed7cb2bb17044d491071fbe8c9affe99831a60b9febd1de3cde3e016"
+      },
+      "state": "preparing",
+      "target_digest": "ef696925e1e56da142f9203954c6092b3aa81f063d06e96cf8d8ee0675ad5539"
+    }
+  }
 }
